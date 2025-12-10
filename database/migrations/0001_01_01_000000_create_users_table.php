@@ -17,6 +17,10 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('role')->default('user'); // admin | user
+            $table->date('expired_at')->nullable();  // masa aktif akun
+            $table->integer('limit_push')->default(0); // sisa limit push
+            $table->boolean('status_aktif')->default(true); // aktif / nonaktif
             $table->rememberToken();
             $table->timestamps();
         });
